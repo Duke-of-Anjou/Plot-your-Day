@@ -1,0 +1,394 @@
+/* ---------------------------------------------------------
+   Design tokens
+--------------------------------------------------------- */
+:root{
+    --page-bg: #eae6dd;
+    --page-bg-soft: #f2efe8;
+
+    --body-black: #1b1b1c;
+    --body-black-hi: #333335;
+    --body-black-lo: #0c0c0d;
+
+    --screen: #c3ccbb;
+    --screen-dark: #aab4a2;
+    --screen-edge: #97a190;
+
+    --digit: #32372c;
+    --digit-ghost: rgba(50, 55, 44, 0.16);
+
+    --foot: #101011;
+
+    /* weather module accents — muted, same family as the LCD digits */
+    --scope-bg: #14150f;
+    --scope-grid: rgba(195, 204, 187, 0.09);
+    --scope-edge: #97a190;
+
+    --trace-temp: #d7a26a;      /* warm amber — temperature */
+    --trace-feels: #8fae8a;     /* sage — feels-like / secondary line */
+    --trace-rain: #7d9bb0;      /* dusty blue — precipitation / humidity */
+    --trace-wind: #b98f6b;      /* tan — wind */
+    --trace-alt: #c17f6f;       /* muted terracotta — max / secondary bar */
+
+    --chip-bg: linear-gradient(155deg, var(--screen) 0%, var(--screen-dark) 100%);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(circle at 50% 20%, var(--page-bg-soft), var(--page-bg));
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app{
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+    gap: 28px;
+}
+
+h1{
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: #2c2b28;
+}
+
+/* ---------------------------------------------------------
+   Top bar — title + location controls
+--------------------------------------------------------- */
+.topbar{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.location-bar{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.loc-btn{
+    background: var(--body-black-hi);
+    color: var(--screen);
+    border: 1px solid var(--body-black-lo);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.loc-btn:hover{ background: var(--body-black); }
+.loc-btn:active{ transform: translateY(1px); }
+
+.search-wrap{
+    position: relative;
+}
+
+#citySearch{
+    width: 200px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--screen-edge);
+    background: var(--page-bg-soft);
+    color: var(--digit);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+#citySearch:focus{
+    border-color: var(--body-black-hi);
+}
+
+.search-results{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: var(--page-bg-soft);
+    border: 1px solid var(--screen-edge);
+    border-radius: 10px;
+    list-style: none;
+    overflow: hidden;
+    z-index: 20;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+}
+.search-results li{
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--digit);
+    cursor: pointer;
+}
+.search-results li:hover{
+    background: var(--screen);
+}
+
+.location-label{
+    font-size: 12.5px;
+    color: #55534c;
+    letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------
+   Clock body — plastic casing
+--------------------------------------------------------- */
+.alarm-clock{
+    position: relative;
+    width: min(680px, 88vw);
+    aspect-ratio: 2 / 1;
+    background: linear-gradient(155deg, var(--body-black-hi) 0%, var(--body-black) 12%, var(--body-black) 85%, var(--body-black-lo) 100%);
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 3.2vw, 30px);
+    box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.45),
+        0 10px 20px -10px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* small raised bar on top, like a snooze/light button */
+.top-bump{
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26%;
+    height: 20px;
+    background: linear-gradient(180deg, var(--body-black-hi), var(--body-black));
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* small rubber feet, bottom corners */
+.foot{
+    position: absolute;
+    bottom: -8px;
+    width: 10%;
+    height: 12px;
+    background: var(--foot);
+    border-radius: 0 0 6px 6px;
+}
+.foot-left{ left: 8%; }
+.foot-right{ right: 8%; }
+
+/* ---------------------------------------------------------
+   LCD screen
+--------------------------------------------------------- */
+.screen{
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(155deg, var(--screen) 0%, var(--screen-dark) 100%);
+    border: 3px solid var(--screen-edge);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.25),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+}
+
+.time{
+    position: relative;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: clamp(48px, 10vw, 108px);
+    letter-spacing: 0.06em;
+    color: var(--digit);
+    text-align: center;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* faint "unlit segment" ghost digits sit behind the live time,
+   the way a real LCD panel shows every segment at low contrast */
+.time::before{
+    content: attr(data-ghost);
+    position: absolute;
+    inset: 0;
+    color: var(--digit-ghost);
+    z-index: -1;
+}
+#stopAlarm{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background: var(--body-black-hi);
+    border: 1px solid var(--body-black-lo);
+    border-radius: 4px;
+    color:white;
+    font-size: 13px;
+}
+#snoozeLabel{
+    cursor: pointer;
+}
+#snoozeLabel:hover{
+    text-decoration: underline;
+}
+#alarmTime{
+    font-family: inherit;
+    font-size: 12px;
+    background: transparent;
+    color: var(--screen);
+    border: none;
+    outline: none;
+}
+
+/* ---------------------------------------------------------
+   Current conditions — LCD-chip readouts
+--------------------------------------------------------- */
+.conditions{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+}
+
+.chip{
+    background: var(--chip-bg);
+    border: 1px solid var(--screen-edge);
+    border-radius: 10px;
+    padding: 8px 14px;
+    min-width: 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.chip-label{
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5c6353;
+}
+
+.chip-value{
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    color: var(--digit);
+}
+
+/* ---------------------------------------------------------
+   Chart panel — oscilloscope styled to match the clock casing
+--------------------------------------------------------- */
+.chart-panel{
+    width: min(680px, 88vw);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.scope{
+    flex: 1;
+    background: linear-gradient(155deg, var(--body-black-hi) 0%, var(--body-black) 12%, var(--body-black) 85%, var(--body-black-lo) 100%);
+    border-radius: 22px;
+    padding: 14px 16px 10px;
+    box-shadow:
+        0 20px 40px -18px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.scope-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 4px 8px;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--screen);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+}
+
+.chart-page{
+    color: #7c8577;
+    font-size: 11.5px;
+}
+
+.scope-canvas-wrap{
+    background: var(--scope-bg);
+    border: 2px solid var(--scope-edge);
+    border-radius: 12px;
+    height: 260px;
+    padding: 10px;
+    box-shadow: inset 0 3px 10px rgba(0,0,0,0.4);
+}
+
+.chart-nav{
+    background: var(--body-black-hi);
+    color: var(--screen);
+    border: 1px solid var(--body-black-lo);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.chart-nav:hover{ background: var(--body-black); }
+.chart-nav:active{ transform: translateY(1px); }
+
+.chart-dots{
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.chart-dots .dot{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--screen-edge);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+.chart-dots .dot.active{
+    background: var(--body-black-hi);
+    transform: scale(1.3);
+}
+
+.hint{
+    font-size: 12px;
+    color: #8b8879;
+    text-align: center;
+}
+
+@media (max-width: 560px){
+    .chart-panel{ gap: 6px; }
+    .chart-nav{ width: 28px; height: 28px; font-size: 15px; }
+    .scope-canvas-wrap{ height: 220px; }
+}

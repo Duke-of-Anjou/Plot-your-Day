@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Digital Alarm Clock</title>
+</head>
+<body onload="updateTime()">
+
+    <div class="app">
+
+        <header class="topbar">
+            <h1>Digital Alarm Clock</h1>
+
+            <div class="location-bar">
+                <button id="useLocationBtn" class="loc-btn" title="Use my location">📍 My location</button>
+                <div class="search-wrap">
+                    <input type="text" id="citySearch" placeholder="Search a city…" autocomplete="off">
+                    <ul id="searchResults" class="search-results" hidden></ul>
+                </div>
+                <span id="locationLabel" class="location-label">Loading location…</span>
+            </div>
+        </header>
+
+        <div class="alarm-clock">
+            <div class="top-bump">
+                <div id="stopAlarm" class="top-button">
+                    <span id="snoozeLabel">Snooze</span>
+                    <input type="time" id="alarmTime">
+                </div>
+            </div>
+            <div class="screen">
+                <div id="time" class="time" data-ghost="88:88:88">00:00:00</div>
+            </div>
+            <div class="foot foot-left"></div>
+            <div class="foot foot-right"></div>
+        </div>
+
+        <ul id="conditions" class="conditions">
+            <li class="chip"><span class="chip-label">Now</span><span class="chip-value" id="chipNow">–</span></li>
+            <li class="chip"><span class="chip-label">Feels like</span><span class="chip-value" id="chipFeels">–</span></li>
+            <li class="chip"><span class="chip-label">Humidity</span><span class="chip-value" id="chipHumidity">–</span></li>
+            <li class="chip"><span class="chip-label">Wind</span><span class="chip-value" id="chipWind">–</span></li>
+            <li class="chip"><span class="chip-label">UV max</span><span class="chip-value" id="chipUv">–</span></li>
+            <li class="chip"><span class="chip-label">Sunrise</span><span class="chip-value" id="chipSunrise">–</span></li>
+            <li class="chip"><span class="chip-label">Sunset</span><span class="chip-value" id="chipSunset">–</span></li>
+            <li class="chip"><span class="chip-label">Rain chance</span><span class="chip-value" id="chipRain">–</span></li>
+        </ul>
+
+        <section class="chart-panel" id="chartPanel">
+            <button class="chart-nav chart-prev" id="chartPrev" aria-label="Previous chart">‹</button>
+            <div class="scope">
+                <div class="scope-header">
+                    <span id="chartTitle">Loading…</span>
+                    <span id="chartPage" class="chart-page">1 / 5</span>
+                </div>
+                <div class="scope-canvas-wrap">
+                    <canvas id="weatherChart"></canvas>
+                </div>
+            </div>
+            <button class="chart-nav chart-next" id="chartNext" aria-label="Next chart">›</button>
+            <div class="chart-dots" id="chartDots"></div>
+        </section>
+
+        <p class="hint">Scroll or use the arrows over the panel to flip through charts.</p>
+
+    </div>
+
+    <audio id="alarmSound" src="alarm_sound.mp3.mpeg" preload="auto" loop></audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
